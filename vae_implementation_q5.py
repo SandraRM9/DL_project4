@@ -28,3 +28,21 @@ class VAE(nn.Module):
             n, self.latent_dim, device=weights.device, dtype=weights.dtype
         )
         return self.decoder(z).sample()
+
+
+if __name__ == "__main__":
+    # Two test images with one grayscale channel.
+    x = torch.zeros(2, 1, 28, 28)
+
+    for output in ("bernoulli", "categorical"):
+        print("\nTesting", output)
+        vae = VAE(output=output)
+
+        # Reconstruct the two input images.
+        distribution = vae(x)
+        reconstructions = distribution.sample()
+        print("Reconstructed images:", reconstructions.shape)
+
+        # Generate two new images from the prior.
+        new_images = vae.sample(2)
+        print("New images:", new_images.shape)
