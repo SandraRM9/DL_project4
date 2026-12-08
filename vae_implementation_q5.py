@@ -1,6 +1,7 @@
 import torch
 from torch import nn
 import vae_components as vae_c
+from torchvision.utils import save_image
 
 
 class VAE(nn.Module):
@@ -46,3 +47,24 @@ if __name__ == "__main__":
         # Generate two new images from the prior.
         new_images = vae.sample(2)
         print("New images:", new_images.shape)
+
+                # Generate two new images from the prior.
+        new_images = vae.sample(2)
+        print("New images:", new_images.shape)
+
+        # Save the reconstructions and the images generated from the prior.
+        reconstructed = reconstructions.float()
+        generated = new_images.float()
+
+        if output == "categorical":
+            reconstructed = reconstructed / 255.0
+            generated = generated / 255.0
+
+        save_image(reconstructed.unsqueeze(1),
+            f"q5_{output}_reconstructions.png",
+            nrow=2,
+        )
+        save_image(generated.unsqueeze(1),
+            f"q5_{output}_new_images.png",
+            nrow=2,
+        )
